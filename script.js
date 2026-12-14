@@ -38,38 +38,6 @@ if ("IntersectionObserver" in window) {
   revealElements.forEach((element) => element.classList.add("is-visible"));
 }
 
-const counters = document.querySelectorAll("[data-count]");
-function animateCounter(element) {
-  const target = Number(element.dataset.count);
-  const suffix = element.dataset.suffix || "";
-  const duration = 1400;
-  const start = performance.now();
-
-  function update(now) {
-    const progress = Math.min((now - start) / duration, 1);
-    const eased = 1 - (1 - progress) ** 3;
-    element.textContent = `${Math.round(target * eased).toLocaleString()}${suffix}`;
-    if (progress < 1) requestAnimationFrame(update);
-  }
-  requestAnimationFrame(update);
-}
-
-if ("IntersectionObserver" in window) {
-  const counterObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        animateCounter(entry.target);
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.65 });
-  counters.forEach((counter) => counterObserver.observe(counter));
-} else {
-  counters.forEach((counter) => {
-    counter.textContent = `${Number(counter.dataset.count).toLocaleString()}${counter.dataset.suffix || ""}`;
-  });
-}
-
 const backToTop = document.querySelector(".back-to-top");
 function updateBackToTop() {
   backToTop.classList.toggle("visible", window.scrollY > 500);
@@ -81,35 +49,35 @@ backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "s
 document.querySelector("#year").textContent = new Date().getFullYear();
 
 const detailContent = {
-  "community-greening": {
-    category: "Nature restoration · Project concept",
-    title: "Growing greener communities",
-    description: "A community-led approach to tree planting and green-space care. Neighbors can identify local priorities, choose suitable native plants, and plan ongoing care so new green spaces can flourish."
+  "local-walk": {
+    category: "Local experience · Sample idea",
+    title: "Walk with a local guide",
+    description: "Discover a landscape at a respectful pace with someone who knows its paths, seasons, and stories. A real experience should be developed with local guides and clearly describe its route, accessibility, group size, and safety details."
   },
-  "clean-energy": {
-    category: "Clean energy · Project concept",
-    title: "Powering a brighter tomorrow",
-    description: "A learning program that makes renewable energy practical and approachable. Participants explore solar and wind basics, energy efficiency, and ways young people can bring clean-energy ideas to their communities."
+  "clean-stay": {
+    category: "Thoughtful stay · Sample idea",
+    title: "Stay with a lighter footprint",
+    description: "Choose accommodation that can explain its approach to energy, water, waste, and local sourcing. Climtrek Hubs has not verified or listed any operators yet, so ask providers directly before booking."
   },
-  "youth-leadership": {
-    category: "Youth leadership · Project concept",
-    title: "Young voices, bold solutions",
-    description: "A space for young people to build environmental skills, exchange ideas, and take part in community action. The program centers youth perspectives and supports participants as they shape solutions that matter locally."
+  "local-culture": {
+    category: "Youth & culture · Sample idea",
+    title: "Learn through local stories",
+    description: "Community-led cultural experiences can create a meaningful exchange when local hosts set the terms, receive fair compensation, and choose what they wish to share. Specific partners and activities are not confirmed."
   },
-  "community-story": {
-    category: "Climate & community · 5 min read",
-    title: "Small acts of care can grow into lasting change",
-    description: "Local climate action often starts with people noticing what their neighborhood needs. Shared learning, regular community cleanups, and caring for nearby green spaces can build connection while making environmental stewardship part of everyday life."
+  "responsible-travel": {
+    category: "Responsible travel · 5 min read",
+    title: "How to travel thoughtfully in natural places",
+    description: "Follow local guidance, keep a respectful distance from wildlife, stay on marked paths, and leave natural and cultural sites as you found them. Ask about group size and visitor guidelines before choosing an activity."
   },
-  "energy-story": {
-    category: "Clean energy · 4 min read",
-    title: "Reimagining energy with the next generation",
-    description: "Young people can help make the energy transition more inclusive by bringing fresh perspectives to conversations about access, efficiency, and renewable power. Education and hands-on experimentation give those ideas room to grow."
+  "energy-travel": {
+    category: "Clean-energy stays · 4 min read",
+    title: "Small choices for a lighter stay",
+    description: "Travelers can ask how a stay manages energy and water, choose efficient transport where practical, and support businesses that share clear, verifiable sustainability practices. Avoid assuming that a green label alone tells the whole story."
   },
-  "biodiversity-story": {
-    category: "Biodiversity · 6 min read",
-    title: "Why protecting nature begins right at home",
-    description: "Healthy ecosystems depend on many small relationships between plants, wildlife, and people. Learning about local species, reducing waste, and protecting natural spaces are practical ways communities can help biodiversity thrive."
+  "community-travel": {
+    category: "Local communities · 6 min read",
+    title: "Meet the people who make a place memorable",
+    description: "Local guides, craftspeople, cooks, and hosts bring a place to life. Choose experiences where community members lead the activity, set appropriate boundaries, and share fairly in the benefits of tourism."
   }
 };
 
@@ -146,7 +114,7 @@ contactForm.addEventListener("submit", (event) => {
     return;
   }
 
-  formStatus.textContent = "Thanks for reaching out! This demo form is not connected to a mail service.";
+  formStatus.textContent = "Your inquiry passed the demo checks. It has not been sent or saved.";
   contactForm.reset();
 });
 
